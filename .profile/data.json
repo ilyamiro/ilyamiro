@@ -1,13 +1,13 @@
 {
- "key": "da3b42c0",
- "stars": 8610,
- "contributions": 3369,
- "repos": 25,
- "followers": 907,
+ "key": "b4e7840b",
+ "stars": 8624,
+ "contributions": 3491,
+ "repos": 26,
+ "followers": 909,
  "languages": [
   [
    "QML",
-   7895429
+   8106050
   ],
   [
    "Rust",
@@ -15,15 +15,15 @@
   ],
   [
    "Python",
-   1675826
+   1984469
   ],
   [
    "JavaScript",
-   483100
+   502955
   ],
   [
    "TypeScript",
-   359676
+   370780
   ],
   [
    "GLSL",
@@ -126,17 +126,21 @@
     "today": false
    },
    {
-    "c": 16,
+    "c": 125,
     "day": 2,
+    "today": false
+   },
+   {
+    "c": 13,
+    "day": 3,
     "today": true
    },
-   null,
    null,
    null
   ]
  ],
  "streak": {
-  "current": 10,
+  "current": 11,
   "longest": 56
  },
  "pins": [
@@ -145,7 +149,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7897,
+   "stars": 7908,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -165,7 +169,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 72,
+   "stars": 73,
    "language": "Rust",
    "topics": []
   },
@@ -186,7 +190,7 @@
    "url": "https://github.com/ilyamiro/stewart",
    "text": "Personal voice assistant",
    "fork": false,
-   "stars": 23,
+   "stars": 24,
    "language": "Python",
    "topics": [
     "gpt",
@@ -212,7 +216,7 @@
    "url": "https://github.com/ilyamiro/chesser",
    "text": "Convert any image into chess boards",
    "fork": false,
-   "stars": 7,
+   "stars": 8,
    "language": "Python",
    "topics": []
   }
@@ -223,7 +227,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7897,
+   "stars": 7908,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -261,7 +265,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 72,
+   "stars": 73,
    "language": "Rust",
    "topics": []
   },
@@ -291,7 +295,7 @@
    "url": "https://github.com/ilyamiro/stewart",
    "text": "Personal voice assistant",
    "fork": false,
-   "stars": 23,
+   "stars": 24,
    "language": "Python",
    "topics": [
     "gpt",
@@ -317,7 +321,7 @@
    "url": "https://github.com/ilyamiro/chesser",
    "text": "Convert any image into chess boards",
    "fork": false,
-   "stars": 7,
+   "stars": 8,
    "language": "Python",
    "topics": []
   },
@@ -445,6 +449,15 @@
    "fork": false,
    "stars": 1,
    "language": "C",
+   "topics": []
+  },
+  {
+   "name": "better-display",
+   "url": "https://github.com/ilyamiro/better-display",
+   "text": "A redesigned display panel for Omarchy: monitor preview, layout map, resolution, refresh rate, rotation, brightness, text size and scale",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
    "topics": []
   },
   {
