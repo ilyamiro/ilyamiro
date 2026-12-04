@@ -1,29 +1,29 @@
 {
- "key": "b4e7840b",
- "stars": 8624,
- "contributions": 3491,
- "repos": 26,
- "followers": 909,
+ "key": "e28af0d4",
+ "stars": 8641,
+ "contributions": 3601,
+ "repos": 27,
+ "followers": 911,
  "languages": [
   [
    "QML",
-   8106050
+   8259394
   ],
   [
    "Rust",
-   5207081
+   5236207
   ],
   [
    "Python",
-   1984469
+   1991047
   ],
   [
    "JavaScript",
-   502955
+   506857
   ],
   [
    "TypeScript",
-   370780
+   377133
   ],
   [
    "GLSL",
@@ -131,16 +131,20 @@
     "today": false
    },
    {
-    "c": 13,
+    "c": 104,
     "day": 3,
+    "today": false
+   },
+   {
+    "c": 19,
+    "day": 4,
     "today": true
    },
-   null,
    null
   ]
  ],
  "streak": {
-  "current": 11,
+  "current": 12,
   "longest": 56
  },
  "pins": [
@@ -149,7 +153,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7908,
+   "stars": 7923,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -169,7 +173,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 73,
+   "stars": 74,
    "language": "Rust",
    "topics": []
   },
@@ -227,7 +231,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7908,
+   "stars": 7923,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -265,7 +269,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 73,
+   "stars": 74,
    "language": "Rust",
    "topics": []
   },
@@ -407,6 +411,15 @@
    "topics": []
   },
   {
+   "name": "better-display",
+   "url": "https://github.com/ilyamiro/better-display",
+   "text": "A redesigned display panel for Omarchy: monitor preview, layout map, resolution, refresh rate, rotation, brightness, text size and scale",
+   "fork": false,
+   "stars": 1,
+   "language": "QML",
+   "topics": []
+  },
+  {
    "name": "serpantinum-presets",
    "url": "https://github.com/ilyamiro/serpantinum-presets",
    "text": "A collection of community presets for Serpantinum shell.",
@@ -452,12 +465,12 @@
    "topics": []
   },
   {
-   "name": "better-display",
-   "url": "https://github.com/ilyamiro/better-display",
-   "text": "A redesigned display panel for Omarchy: monitor preview, layout map, resolution, refresh rate, rotation, brightness, text size and scale",
-   "fork": false,
+   "name": "quickshell",
+   "url": "https://github.com/ilyamiro/quickshell",
+   "text": "Flexible toolkit for making desktop shells with QtQuick, for Wayland and X11",
+   "fork": true,
    "stars": 0,
-   "language": "QML",
+   "language": "C++",
    "topics": []
   },
   {
