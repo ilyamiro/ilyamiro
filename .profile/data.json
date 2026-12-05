@@ -1,13 +1,13 @@
 {
- "key": "e28af0d4",
- "stars": 8641,
- "contributions": 3601,
+ "key": "fdd35afb",
+ "stars": 8652,
+ "contributions": 3648,
  "repos": 27,
- "followers": 911,
+ "followers": 913,
  "languages": [
   [
    "QML",
-   8259394
+   8340956
   ],
   [
    "Rust",
@@ -23,7 +23,7 @@
   ],
   [
    "TypeScript",
-   377133
+   391348
   ],
   [
    "GLSL",
@@ -136,15 +136,19 @@
     "today": false
    },
    {
-    "c": 19,
+    "c": 40,
     "day": 4,
-    "today": true
+    "today": false
    },
-   null
+   {
+    "c": 26,
+    "day": 5,
+    "today": true
+   }
   ]
  ],
  "streak": {
-  "current": 12,
+  "current": 13,
   "longest": 56
  },
  "pins": [
@@ -153,7 +157,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7923,
+   "stars": 7933,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -173,7 +177,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 74,
+   "stars": 75,
    "language": "Rust",
    "topics": []
   },
@@ -231,7 +235,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7923,
+   "stars": 7933,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -269,7 +273,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 74,
+   "stars": 75,
    "language": "Rust",
    "topics": []
   },
@@ -411,6 +415,15 @@
    "topics": []
   },
   {
+   "name": "quickshell",
+   "url": "https://github.com/ilyamiro/quickshell",
+   "text": "Flexible toolkit for making desktop shells with QtQuick, for Wayland and X11",
+   "fork": true,
+   "stars": 1,
+   "language": "C++",
+   "topics": []
+  },
+  {
    "name": "better-display",
    "url": "https://github.com/ilyamiro/better-display",
    "text": "A redesigned display panel for Omarchy: monitor preview, layout map, resolution, refresh rate, rotation, brightness, text size and scale",
@@ -462,15 +475,6 @@
    "fork": false,
    "stars": 1,
    "language": "C",
-   "topics": []
-  },
-  {
-   "name": "quickshell",
-   "url": "https://github.com/ilyamiro/quickshell",
-   "text": "Flexible toolkit for making desktop shells with QtQuick, for Wayland and X11",
-   "fork": true,
-   "stars": 0,
-   "language": "C++",
    "topics": []
   },
   {
