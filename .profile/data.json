@@ -1,37 +1,37 @@
 {
- "key": "c46e9a50",
- "stars": 8660,
- "contributions": 3708,
+ "key": "2c20296b",
+ "stars": 8683,
+ "contributions": 3884,
  "repos": 27,
- "followers": 913,
+ "followers": 917,
  "languages": [
   [
    "QML",
-   8499238
+   8556086
   ],
   [
    "Rust",
-   5248414
+   5630404
   ],
   [
    "Python",
-   1999535
+   2206266
   ],
   [
    "JavaScript",
-   508463
+   510560
   ],
   [
    "TypeScript",
-   440515
+   502305
   ],
   [
    "GLSL",
    253689
   ],
   [
-   "C++",
-   157881
+   "C",
+   168979
   ]
  ],
  "days": [
@@ -111,12 +111,20 @@
   ],
   [
    {
-    "c": 26,
+    "c": 60,
     "day": 6,
+    "today": false
+   },
+   {
+    "c": 114,
+    "day": 7,
+    "today": false
+   },
+   {
+    "c": 29,
+    "day": 8,
     "today": true
    },
-   null,
-   null,
    null,
    null,
    null,
@@ -124,7 +132,7 @@
   ]
  ],
  "streak": {
-  "current": 14,
+  "current": 16,
   "longest": 56
  },
  "pins": [
@@ -133,7 +141,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7940,
+   "stars": 7961,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -153,7 +161,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 75,
+   "stars": 77,
    "language": "Rust",
    "topics": []
   },
@@ -201,7 +209,7 @@
    "text": "Convert any image into chess boards",
    "fork": false,
    "stars": 8,
-   "language": "Python",
+   "language": "C",
    "topics": []
   }
  ],
@@ -211,7 +219,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7940,
+   "stars": 7961,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -249,7 +257,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 75,
+   "stars": 77,
    "language": "Rust",
    "topics": []
   },
@@ -306,7 +314,7 @@
    "text": "Convert any image into chess boards",
    "fork": false,
    "stars": 8,
-   "language": "Python",
+   "language": "C",
    "topics": []
   },
   {
