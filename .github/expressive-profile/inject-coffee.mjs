@@ -305,49 +305,64 @@ function buildLiquidPaths(t, fill) {
 }
 
 // ============================================================================
-// 6. Clean Minimalist Material Steam Lines (3 Crisp Rounded S-Curves)
+// 6. Fluid Continuous Upward-Flowing Vapor Ribbons (Multi-Harmonic Traveling Wave)
 // ============================================================================
+// Waves travel smoothly UPWARD (y * k + omega * t) with zero reset jumps or gaps.
 const STEAM_LINES = [
-  { xBase: CUP_X - 12, riseH: 54, sway: 4.2, cycles: 3, phase: 0.00, span: 28, opScale: 0.88 },
-  { xBase: CUP_X,      riseH: 62, sway: 4.6, cycles: 3, phase: 0.33, span: 32, opScale: 1.00 },
-  { xBase: CUP_X + 12, riseH: 54, sway: 4.2, cycles: 3, phase: 0.66, span: 28, opScale: 0.88 },
+  { xBase: CUP_X - 11, driftX: -5.5, baseH: 52, breathH: 6, sway: 4.8, wCycles: 5, sCycles: 3, bCycles: 2, phase: 0.00, w: 1.40, opScale: 0.84 },
+  { xBase: CUP_X,      driftX:  1.0, baseH: 64, breathH: 7, sway: 5.8, wCycles: 4, sCycles: 7, bCycles: 3, phase: 2.10, w: 1.65, opScale: 1.00 },
+  { xBase: CUP_X + 11, driftX:  5.5, baseH: 54, breathH: 6, sway: 5.0, wCycles: 6, sCycles: 4, bCycles: 2, phase: 4.20, w: 1.35, opScale: 0.82 },
 ];
 
 function buildSteamFrame(line, t, heat) {
-  const u = ((t / LOOP_DUR) * line.cycles + line.phase) % 1;
+  const uLoop = t / LOOP_DUR;
+  const omega1 = uLoop * Math.PI * 2 * line.wCycles + line.phase;
+  const omega2 = uLoop * Math.PI * 2 * line.sCycles + line.phase * 1.7;
+  const breath = Math.sin(uLoop * Math.PI * 2 * line.bCycles + line.phase);
 
-  // Strict zero-opacity wrap dead-zone (u < 0.09 and u > 0.91) so reset is 100% invisible
-  const lifeOp = smoothstep(seg(u, 0.09, 0.28)) * (1 - smoothstep(seg(u, 0.62, 0.91)));
-  const opacity = heat * line.opScale * lifeOp;
+  // Ribbon rises continuously from just above the cup rim (y = 117) and breathes organically
+  const yBot = 117;
+  const height = line.baseH + breath * line.breathH;
+  const yTop = yBot - height;
 
-  const yStart = 112 - u * (line.riseH - line.span * 0.45);
-  const yEnd = yStart - line.span;
+  // Sample 5 anchor points along the ribbon for fluid S-wave undulations
+  const pts = [];
+  const N = 4;
+  for (let k = 0; k <= N; k++) {
+    const h = k / N; // 0 at cup rim -> 1 at dispersing tip
+    const y = lerp(yBot, yTop, h);
+    // Taper amplitude near rim (compact origin) and let it billow freely as it rises
+    const amp = line.sway * (0.14 + 0.96 * Math.pow(h, 0.85));
+    const wave =
+      Math.sin(y * 0.135 + omega1) * amp +
+      Math.sin(y * 0.078 + omega2) * (amp * 0.34);
+    const drift = line.driftX * Math.pow(h, 1.4);
+    pts.push([line.xBase + drift + wave, y]);
+  }
 
-  const ang = (t / LOOP_DUR) * Math.PI * 2 * line.cycles + line.phase * Math.PI * 2;
-  const amp = line.sway * (0.65 + 0.45 * u);
-
-  const x0 = line.xBase + Math.sin(ang) * (amp * 0.45);
-  const y0 = yStart;
-  const xMid = line.xBase - Math.sin(ang + 0.6) * (amp * 0.55);
-  const yMid = lerp(yStart, yEnd, 0.5);
-  const xEnd = line.xBase + Math.sin(ang + 1.2) * (amp * 0.50);
-  const yEndC = yEnd;
-
-  const c1x = x0 + Math.cos(ang) * (amp * 0.9);
-  const c1y = lerp(y0, yMid, 0.45);
-  const c2x = xMid - Math.cos(ang + 0.6) * (amp * 0.9);
-  const c2y = lerp(y0, yMid, 0.72);
-  const c3x = 2 * xMid - c2x;
-  const c3y = 2 * yMid - c2y;
-  const c4x = xEnd + Math.cos(ang + 1.2) * (amp * 0.75);
-  const c4y = lerp(yMid, yEndC, 0.70);
+  // Smooth C1 Catmull-Rom -> Cubic Bezier through all 5 points (4 chained curves)
+  const tan = (idx) => {
+    const prev = pts[Math.max(0, idx - 1)];
+    const next = pts[Math.min(pts.length - 1, idx + 1)];
+    const scale = idx === 0 || idx === pts.length - 1 ? 0.35 : 0.22;
+    return [(next[0] - prev[0]) * scale, (next[1] - prev[1]) * scale];
+  };
+  const segC = (i) => {
+    const a = pts[i], b = pts[i + 1];
+    const ta = tan(i), tb = tan(i + 1);
+    return `C${fmt(a[0] + ta[0])} ${fmt(a[1] + ta[1])} ${fmt(b[0] - tb[0])} ${fmt(b[1] - tb[1])} ${fmt(b[0])} ${fmt(b[1])}`;
+  };
 
   const d =
-    `M${fmt(x0)} ${fmt(y0)}` +
-    `C${fmt(c1x)} ${fmt(c1y)} ${fmt(c2x)} ${fmt(c2y)} ${fmt(xMid)} ${fmt(yMid)}` +
-    `C${fmt(c3x)} ${fmt(c3y)} ${fmt(c4x)} ${fmt(c4y)} ${fmt(xEnd)} ${fmt(yEndC)}`;
+    `M${fmt(pts[0][0])} ${fmt(pts[0][1])}` +
+    segC(0) + segC(1) + segC(2) + segC(3);
 
-  return { d, opacity };
+  // Subtle organic breathing opacity (always alive, never empty gaps)
+  const opBreath = 0.74 + 0.26 * Math.sin(uLoop * Math.PI * 2 * (line.bCycles + 1) + line.phase * 0.9);
+  const opacity = heat * line.opScale * opBreath;
+  const width = fmt2(line.w);
+
+  return { d, width, opacity };
 }
 
 // ============================================================================
@@ -407,7 +422,7 @@ function buildCoffeeScene(themeName) {
   const liquidCapDs = [];
   const liquidOps = [];
 
-  const steamTracks = STEAM_LINES.map(() => ({ ds: [], ops: [] }));
+  const steamTracks = STEAM_LINES.map(() => ({ ds: [], ws: [], ops: [] }));
 
   // Build unified sample grid: uniform 10 Hz + exact sub-20ms keyframes around impact & pinch-off
   const rawTimes = [];
@@ -462,26 +477,34 @@ function buildCoffeeScene(themeName) {
     const liqOp = t < T_IMPACT ? 0 : (t <= 6.0 ? 1 : smoothstep(seg(fill, 0.0, 0.015)));
     liquidOps.push(fmt2(liqOp));
 
-    // 3 minimal rounded steam waves
+    // 4 delicate fluid traveling-wave steam wisps
     for (let sIdx = 0; sIdx < STEAM_LINES.length; sIdx++) {
       const sf = buildSteamFrame(STEAM_LINES[sIdx], t, heat);
       steamTracks[sIdx].ds.push(sf.d);
+      steamTracks[sIdx].ws.push(sf.width);
       steamTracks[sIdx].ops.push(fmt2(sf.opacity));
     }
   }
 
-  // Minimal <defs> — just one clean inset clipPath for the cup liquid!
+  // Minimal <defs>: cup liquid clipPath + clean vertical alpha fade for airy vapor ends
   const defs = `<!--coffee-defs-start--><defs>
     <clipPath id="cf-cup-clip">
       <path d="M227 122 L273 122 L273 152 Q273 167.5 257.5 167.5 L242.5 167.5 Q227 167.5 227 152 Z"/>
     </clipPath>
+    <linearGradient id="cf-steam-fade" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="48">
+      <stop offset="0%" stop-color="${th.steam}" stop-opacity="0"/>
+      <stop offset="22%" stop-color="${th.steam}" stop-opacity="0.92"/>
+      <stop offset="62%" stop-color="${th.steam}" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="${th.steam}" stop-opacity="0"/>
+    </linearGradient>
   </defs><!--coffee-defs-end-->`;
 
   const steamSvg = STEAM_LINES.map((_, idx) => {
     const tr = steamTracks[idx];
     return (
-      `<path d="${tr.ds[0]}" fill="none" stroke="${th.steam}" stroke-width="2.6" stroke-linecap="round" opacity="0">` +
+      `<path d="${tr.ds[0]}" fill="none" stroke="url(#cf-steam-fade)" stroke-width="${tr.ws[0]}" stroke-linecap="round" opacity="0">` +
         animAttr('d', times, tr.ds) +
+        animAttr('stroke-width', times, tr.ws) +
         animAttr('opacity', times, tr.ops) +
       `</path>`
     );
