@@ -104,14 +104,14 @@ function animTransform(type, times, values, dur = LOOP_DUR) {
 // ============================================================================
 // 2. Clean Geometric Scene Layout (Left Half: x in [32, 336], ground y = 172)
 // ============================================================================
-const KETTLE_REST_X = 112;
-const KETTLE_REST_Y = 137; // kettle bottom at local y = +35 -> rests cleanly at y = 172
-const KETTLE_POUR_X = 154;
-const KETTLE_POUR_Y = 79;
+const KETTLE_REST_X = 108;
+const KETTLE_REST_Y = 132; // kettle bottom at local y = +40 -> rests cleanly at y = 172
+const KETTLE_POUR_X = 147;
+const KETTLE_POUR_Y = 81;
 
 // Spout tip in local kettle coordinates (pivot = 0,0)
-const SPOUT_LOCAL_X = 64.0;
-const SPOUT_LOCAL_Y = -35.0;
+const SPOUT_LOCAL_X = 68.0;
+const SPOUT_LOCAL_Y = -40.5;
 
 // Official 24x24 GitHub Octocat mark for kettle engraving
 const GITHUB_MARK_D =
@@ -140,26 +140,26 @@ function evalKettle(t) {
     const eLift = smoothstep(clamp(u * 1.15, 0, 1));
     const eTilt = smootherstep(seg(u, 0.22, 1.0));
     kx = lerp(KETTLE_REST_X, KETTLE_POUR_X, ePos);
-    ky = lerp(KETTLE_REST_Y, KETTLE_POUR_Y, eLift) - Math.sin(u * Math.PI) * 5.0;
-    deg = lerp(0, 42.0, eTilt);
+    ky = lerp(KETTLE_REST_Y, KETTLE_POUR_Y, eLift) - Math.sin(u * Math.PI) * 4.5;
+    deg = lerp(0, 40.5, eTilt);
   } else if (t >= 2.05 && t < 5.55) {
     const u = seg(t, 2.05, 5.55);
     kx = KETTLE_POUR_X + Math.sin(u * Math.PI) * 1.4;
-    ky = KETTLE_POUR_Y - Math.sin(u * Math.PI) * 1.8;
-    deg = 42.0 + smoothstep(u) * 4.5;
+    ky = KETTLE_POUR_Y - Math.sin(u * Math.PI) * 1.6;
+    deg = 40.5 + smoothstep(u) * 4.0;
   } else if (t >= 5.55 && t < 6.00) {
     const u = seg(t, 5.55, 6.00);
     const e = smoothstep(u);
     kx = lerp(KETTLE_POUR_X, KETTLE_POUR_X - 4.0, e);
     ky = lerp(KETTLE_POUR_Y, KETTLE_POUR_Y + 2.0, e);
-    deg = lerp(46.5, 33.0, e);
+    deg = lerp(44.5, 31.5, e);
   } else if (t >= 6.00 && t < 7.35) {
     const u = seg(t, 6.00, 7.35);
     const ePos = easeEmphasized(u);
     const eTilt = smootherstep(seg(u, 0.0, 0.78));
     kx = lerp(KETTLE_POUR_X - 4.0, KETTLE_REST_X, ePos);
     ky = lerp(KETTLE_POUR_Y + 2.0, KETTLE_REST_Y, ePos) - Math.sin(u * Math.PI) * 4.0;
-    deg = lerp(33.0, 0, eTilt);
+    deg = lerp(31.5, 0, eTilt);
   }
 
   const rad = (deg * Math.PI) / 180;
@@ -483,7 +483,7 @@ function buildCoffeeScene(themeName) {
 
     kettlePosVals.push(`${fmt(k.kx)} ${fmt(k.ky)}`);
     kettleRotVals.push(fmt(k.deg));
-    kettleShadowRx.push(fmt(lerp(36, 19, k.lift)));
+    kettleShadowRx.push(fmt(lerp(38, 20, k.lift)));
     kettleShadowOp.push(fmt2(lerp(0.65, 0.16, k.lift)));
 
     // Minimal parabolic pour stream
@@ -526,7 +526,7 @@ function buildCoffeeScene(themeName) {
       <path d="M227 122 L273 122 L273 152 Q273 167.5 257.5 167.5 L242.5 167.5 Q227 167.5 227 152 Z"/>
     </clipPath>
     <clipPath id="cf-gh-clip">
-      <path d="${GITHUB_MARK_D}" transform="translate(-11.4 -10.4) scale(0.95)"/>
+      <path d="${GITHUB_MARK_D}" transform="translate(-17.04 -16.04) scale(1.42)"/>
     </clipPath>
     <linearGradient id="cf-steam-fade" x1="0" y1="1" x2="0" y2="0">
       <stop offset="0%" stop-color="${th.steam}" stop-opacity="0"/>
@@ -548,7 +548,7 @@ function buildCoffeeScene(themeName) {
 
   const scene = `<!--coffee-scene-start--><g class="coffee-scene" clip-path="url(#card)">
     <!-- Matching flat ground shadows on unified y = 173.5 plane -->
-    <ellipse cx="${KETTLE_REST_X}" cy="173.5" rx="36" ry="3.0" fill="${th.shadow}" opacity="0.65">
+    <ellipse cx="${KETTLE_REST_X}" cy="173.5" rx="38" ry="3.0" fill="${th.shadow}" opacity="0.65">
       ${animAttr('rx', times, kettleShadowRx)}
       ${animAttr('opacity', times, kettleShadowOp)}
     </ellipse>
@@ -603,27 +603,27 @@ function buildCoffeeScene(themeName) {
         ${animTransform('rotate', times, kettleRotVals)}
 
         <!-- Clean geometric rounded handle -->
-        <path d="M-26.5 -22 L-40.5 -22 A12 12 0 0 0 -52.5 -10 L-52.5 13 A10 10 0 0 0 -42.5 23 L-29.5 23" fill="none" stroke="${th.kettleHandle}" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-28 -25 L-42.5 -25 A13 13 0 0 0 -55.5 -12 L-55.5 15 A11 11 0 0 0 -44.5 26 L-31 26" fill="none" stroke="${th.kettleHandle}" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
 
         <!-- Iconic sleek single-stroke gooseneck spout -->
-        <path d="M28 17 C42 17 46 3 49.5 -14 C52 -27 56 -35.5 65 -35" fill="none" stroke="${th.kettleBody}" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M29.5 20 C44.5 20 49 4 52.5 -16 C55.5 -31 60 -41 69 -40.5" fill="none" stroke="${th.kettleBody}" stroke-width="6.8" stroke-linecap="round"/>
 
         <!-- Flat minimalist lid & Material primary pill knob -->
-        <rect x="-22" y="-39" width="44" height="6" rx="3" fill="${th.kettleLid}"/>
-        <rect x="-8" y="-46.5" width="16" height="8" rx="4" fill="${th.kettleKnob}"/>
+        <rect x="-23.5" y="-44.5" width="47" height="6.5" rx="3.25" fill="${th.kettleLid}"/>
+        <rect x="-8.5" y="-52.5" width="17" height="8.5" rx="4.25" fill="${th.kettleKnob}"/>
 
-        <!-- Clean tapered flat Material kettle body (taller & slightly wider) -->
-        <path d="M-24 -33 L24 -33 Q27.2 -33 27.8 -29.2 L32.4 26.5 Q33 35 24.5 35 L-24.5 35 Q-33 35 -32.4 26.5 L-27.8 -29.2 Q-27.2 -33 -24 -33 Z" fill="${th.kettleBody}"/>
+        <!-- Clean tapered flat Material kettle body (+35% height, +15% width) -->
+        <path d="M-25.5 -38 L25.5 -38 Q28.8 -38 29.4 -33.8 L34.2 31 Q34.8 40 26 40 L-26 40 Q-34.8 40 -34.2 31 L-29.4 -33.8 Q-28.8 -38 -25.5 -38 Z" fill="${th.kettleBody}"/>
 
-        <!-- Crisp debossed / engraved GitHub Octocat imprint on kettle body -->
+        <!-- Prominent debossed / engraved GitHub Octocat imprint on kettle body -->
         <g id="cf-gh-engrave">
           <!-- Lower lip bevel catchlight -->
-          <path d="${GITHUB_MARK_D}" transform="translate(-11.4 -9.45) scale(0.95)" fill="${th.engraveHi}" opacity="${th.engraveHiOp}"/>
+          <path d="${GITHUB_MARK_D}" transform="translate(-17.04 -14.94) scale(1.42)" fill="${th.engraveHi}" opacity="${th.engraveHiOp}"/>
           <!-- Recessed carved base (forms crisp top inner shadow) -->
-          <path d="${GITHUB_MARK_D}" transform="translate(-11.4 -10.4) scale(0.95)" fill="${th.engraveDeep}"/>
+          <path d="${GITHUB_MARK_D}" transform="translate(-17.04 -16.04) scale(1.42)" fill="${th.engraveDeep}"/>
           <!-- Recessed flat floor shifted slightly down inside clip for razor-sharp deboss depth -->
           <g clip-path="url(#cf-gh-clip)">
-            <path d="${GITHUB_MARK_D}" transform="translate(-11.4 -9.45) scale(0.95)" fill="${th.engraveFloor}"/>
+            <path d="${GITHUB_MARK_D}" transform="translate(-17.04 -14.94) scale(1.42)" fill="${th.engraveFloor}"/>
           </g>
         </g>
       </g>
