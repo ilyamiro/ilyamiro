@@ -105,20 +105,22 @@ function animTransform(type, times, values, dur = LOOP_DUR) {
 // 2. Clean Geometric Scene Layout (Left Half: x in [32, 336], ground y = 172)
 // ============================================================================
 const KETTLE_REST_X = 114;
-const KETTLE_REST_Y = 140; // kettle bottom at local y = +30 -> rests cleanly at y = 170
+const KETTLE_REST_Y = 142; // kettle bottom at local y = +30 -> rests cleanly at y = 172
 const KETTLE_POUR_X = 158;
-const KETTLE_POUR_Y = 78;
+const KETTLE_POUR_Y = 80;
 
 // Spout tip in local kettle coordinates (pivot = 0,0)
 const SPOUT_LOCAL_X = 58.5;
 const SPOUT_LOCAL_Y = -30.5;
 
-// Minimalist rounded cup centered at x = 250, resting on flat saucer pill at y = 168..174
+// Minimalist rounded cup centered at x = 250, resting directly on ground y = 172
 const CUP_X = 250;
-const CUP_TOP_Y = 116;
-const CUP_BOT_Y = 168;
-const CUP_FILL_EMPTY_Y = 165.5;
-const CUP_FILL_FULL_Y = 126.0;
+const CUP_FILL_EMPTY_Y = 167.5; // flush with inner #cf-cup-clip floor (y = 167.5)
+const CUP_FILL_FULL_Y = 129.0;
+
+// Exact synchronized stream launch & cup-floor impact timestamps
+const T_STREAM_START = 2.05;
+const T_IMPACT = 2.28;
 
 // ============================================================================
 // 3. Analytical Kinematics
@@ -167,8 +169,13 @@ function evalKettle(t) {
 }
 
 function evalFill(t) {
-  if (t < 2.24) return 0;
-  if (t < 5.70) return smootherstep(seg(t, 2.24, 5.70));
+  if (t <= T_IMPACT) return 0;
+  if (t < 5.70) {
+    // Physical constant-flow-rate fill: non-zero initial slope right at T_IMPACT (0ms lag!),
+    // easing out smoothly as the stream tapers and pinches off toward 5.70s.
+    const u = seg(t, T_IMPACT, 5.70);
+    return 1 - Math.pow(1 - u, 1.55);
+  }
   if (t < 10.10) return 1;
   if (t < 13.10) return 1 - smootherstep(seg(t, 10.10, 13.10));
   return 0;
@@ -195,13 +202,13 @@ function buildStreamPath(t, kettle, fill) {
   let width = 0;
   let opacity = 0;
 
-  if (t >= 2.05 && t < 2.28) {
-    const u = seg(t, 2.05, 2.28);
+  if (t >= T_STREAM_START && t < T_IMPACT) {
+    const u = seg(t, T_STREAM_START, T_IMPACT);
     topFrac = 0;
     botFrac = easeOutCubic(u);
     width = lerp(2.8, 3.8, smoothstep(u));
     opacity = smoothstep(clamp(u * 3.5, 0, 1));
-  } else if (t >= 2.28 && t < 5.55) {
+  } else if (t >= T_IMPACT && t < 5.55) {
     topFrac = 0;
     botFrac = 1;
     const tail = seg(t, 5.05, 5.55);
@@ -218,7 +225,9 @@ function buildStreamPath(t, kettle, fill) {
   const p0x = kettle.spoutX;
   const p0y = kettle.spoutY;
   const p2x = targetX;
-  const p2y = surfaceY + 2.5;
+  // At impact (fill = 0), stream tip lands cleanly at inner cup floor (167.5);
+  // as coffee rises, stream penetrates 1.8px into the surface for a seamless join.
+  const p2y = surfaceY + lerp(0, 1.8, smoothstep(seg(fill, 0, 0.08)));
   const dx = Math.max(8, p2x - p0x);
   const p1x = p0x + dx * 0.74;
   const p1y = p0y + Math.max(3, (p2y - p0y) * 0.14);
@@ -258,8 +267,8 @@ function buildLiquidPaths(t, fill) {
   const surfaceY = lerp(CUP_FILL_EMPTY_Y, CUP_FILL_FULL_Y, fill);
 
   let amp = 0;
-  if (t >= 2.22 && t < 6.50) {
-    const inEnv = smoothstep(seg(t, 2.22, 2.70));
+  if (t > T_IMPACT && t < 6.50) {
+    const inEnv = smoothstep(seg(t, T_IMPACT, T_IMPACT + 0.38));
     const outEnv = 1 - smoothstep(seg(t, 5.70, 6.50));
     amp = 2.4 * inEnv * outEnv;
   } else if (t >= 10.10 && t < 13.10) {
@@ -280,7 +289,7 @@ function buildLiquidPaths(t, fill) {
     `M${fmt(xL)} ${fmt(yL)}` +
     `Q${fmt(CUP_X - 15)} ${fmt(yC1)} ${fmt(xM)} ${fmt(yM)}` +
     `Q${fmt(CUP_X + 15)} ${fmt(yC2)} ${fmt(xR)} ${fmt(yR)}` +
-    `L${fmt(xR)} 172L${fmt(xL)} 172Z`;
+    `L${fmt(xR)} 175L${fmt(xL)} 175Z`;
 
   // Clean flat 4.5px crema top strip (pure geometric Material layering!)
   const capH = lerp(1.5, 4.8, smoothstep(seg(fill, 0.08, 0.45)));
@@ -311,7 +320,7 @@ function buildSteamFrame(line, t, heat) {
   const lifeOp = smoothstep(seg(u, 0.09, 0.28)) * (1 - smoothstep(seg(u, 0.62, 0.91)));
   const opacity = heat * line.opScale * lifeOp;
 
-  const yStart = 109 - u * (line.riseH - line.span * 0.45);
+  const yStart = 112 - u * (line.riseH - line.span * 0.45);
   const yEnd = yStart - line.span;
 
   const ang = (t / LOOP_DUR) * Math.PI * 2 * line.cycles + line.phase * Math.PI * 2;
@@ -354,7 +363,6 @@ const THEMES = {
     kettleKnob: '#d2bbff',     // exact M3 primary lavender knob
     cupFill: '#2c2636',        // subtle elevated cup chamber
     cupStroke: '#d2bbff',      // exact M3 primary outline
-    saucer: '#523f5f',         // exact M3 secondaryContainer saucer
     coffee: '#7a4932',         // clean flat warm espresso
     crema: '#d9a06c',          // clean flat warm caramel crema
     steam: '#e8dfee',          // exact M3 onSurface vapor
@@ -369,7 +377,6 @@ const THEMES = {
     kettleKnob: '#7706ff',     // exact M3 primary violet knob (matches avatar ring)
     cupFill: '#ffffff',        // crisp bright clean ceramic interior
     cupStroke: '#523f5f',      // exact M3 onSecondaryContainer outline
-    saucer: '#eaddff',         // exact M3 primaryContainer saucer
     coffee: '#75422a',         // clean flat warm espresso
     crema: '#d4965f',          // clean flat warm caramel crema
     steam: '#6f5587',          // crisp soft plum vapor
@@ -402,9 +409,21 @@ function buildCoffeeScene(themeName) {
 
   const steamTracks = STEAM_LINES.map(() => ({ ds: [], ops: [] }));
 
-  for (let i = 0; i <= NUM_SAMPLES; i++) {
-    const u = i / NUM_SAMPLES;
-    const t = u * LOOP_DUR;
+  // Build unified sample grid: uniform 10 Hz + exact sub-20ms keyframes around impact & pinch-off
+  const rawTimes = [];
+  for (let i = 0; i <= NUM_SAMPLES; i++) rawTimes.push((i / NUM_SAMPLES) * LOOP_DUR);
+  const extraT = [2.05, 2.15, 2.24, 2.26, 2.28, 2.29, 2.31, 2.34, 2.38, 5.55, 5.70, 5.83, 6.00];
+  for (const et of extraT) rawTimes.push(et);
+  rawTimes.sort((a, b) => a - b);
+  const sampleT = [];
+  for (const tv of rawTimes) {
+    if (sampleT.length === 0 || tv - sampleT[sampleT.length - 1] > 0.002) {
+      sampleT.push(tv);
+    }
+  }
+
+  for (const t of sampleT) {
+    const u = t / LOOP_DUR;
     times.push(u);
 
     const k = evalKettle(t);
@@ -436,11 +455,12 @@ function buildCoffeeScene(themeName) {
       dropOpVals.push('0');
     }
 
-    // Flat coffee + crema top band
+    // Flat coffee + crema top band: visible immediately upon impact (0ms lag!)
     const liq = buildLiquidPaths(t, fill);
     liquidBodyDs.push(liq.bodyD);
     liquidCapDs.push(liq.capD);
-    liquidOps.push(fmt2(smoothstep(seg(fill, 0.0, 0.04))));
+    const liqOp = t < T_IMPACT ? 0 : (t <= 6.0 ? 1 : smoothstep(seg(fill, 0.0, 0.015)));
+    liquidOps.push(fmt2(liqOp));
 
     // 3 minimal rounded steam waves
     for (let sIdx = 0; sIdx < STEAM_LINES.length; sIdx++) {
@@ -453,7 +473,7 @@ function buildCoffeeScene(themeName) {
   // Minimal <defs> — just one clean inset clipPath for the cup liquid!
   const defs = `<!--coffee-defs-start--><defs>
     <clipPath id="cf-cup-clip">
-      <path d="M227 119 L273 119 L273 148 Q273 163.5 257.5 163.5 L242.5 163.5 Q227 163.5 227 148 Z"/>
+      <path d="M227 122 L273 122 L273 152 Q273 167.5 257.5 167.5 L242.5 167.5 Q227 167.5 227 152 Z"/>
     </clipPath>
   </defs><!--coffee-defs-end-->`;
 
@@ -468,23 +488,20 @@ function buildCoffeeScene(themeName) {
   }).join('');
 
   const scene = `<!--coffee-scene-start--><g class="coffee-scene" clip-path="url(#card)">
-    <!-- Clean flat ground shadows -->
-    <ellipse cx="${KETTLE_REST_X}" cy="173" rx="33" ry="3.2" fill="${th.shadow}" opacity="0.65">
+    <!-- Matching flat ground shadows on unified y = 173.5 plane -->
+    <ellipse cx="${KETTLE_REST_X}" cy="173.5" rx="33" ry="3.0" fill="${th.shadow}" opacity="0.65">
       ${animAttr('rx', times, kettleShadowRx)}
       ${animAttr('opacity', times, kettleShadowOp)}
     </ellipse>
-    <ellipse cx="${CUP_X}" cy="175.5" rx="38" ry="3.2" fill="${th.shadow}" opacity="0.65"/>
+    <ellipse cx="${CUP_X}" cy="173.5" rx="25" ry="3.0" fill="${th.shadow}" opacity="0.65"/>
 
-    <!-- Minimalist flat cup & saucer (x = 250) -->
+    <!-- Minimalist flat cup (x = 250, seated directly on ground y = 172) -->
     <g id="cf-cup">
-      <!-- Flat rounded saucer pill -->
-      <rect x="212" y="168.5" width="76" height="6.5" rx="3.25" fill="${th.saucer}"/>
-
       <!-- Clean geometric rounded C-handle -->
-      <path d="M277 127 L283 127 A11.5 11.5 0 0 1 283 150 L277 150" fill="none" stroke="${th.cupStroke}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M277 130 L283 130 A11.5 11.5 0 0 1 283 153 L277 153" fill="none" stroke="${th.cupStroke}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 
       <!-- Flat cup body interior (soft rounded top corners) -->
-      <path d="M225 117 L275 117 Q278 117 278 120 L278 148 Q278 168 258 168 L242 168 Q222 168 222 148 L222 120 Q222 117 225 117 Z" fill="${th.cupFill}"/>
+      <path d="M225 120 L275 120 Q278 120 278 123 L278 152 Q278 172 258 172 L242 172 Q222 172 222 152 L222 123 Q222 120 225 120 Z" fill="${th.cupFill}"/>
 
       <!-- Coffee liquid clipped cleanly inside cup with uniform Material inset -->
       <g clip-path="url(#cf-cup-clip)" opacity="0">
@@ -512,7 +529,7 @@ function buildCoffeeScene(themeName) {
       </g>
 
       <!-- Crisp uniform Material cup outline (drawn on top of liquid & stream) -->
-      <path d="M225 117 L275 117 Q278 117 278 120 L278 148 Q278 168 258 168 L242 168 Q222 168 222 148 L222 120 Q222 117 225 117 Z" fill="none" stroke="${th.cupStroke}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M225 120 L275 120 Q278 120 278 123 L278 152 Q278 172 258 172 L242 172 Q222 172 222 152 L222 123 Q222 120 225 120 Z" fill="none" stroke="${th.cupStroke}" stroke-width="3.2" stroke-linejoin="round"/>
     </g>
 
     <!-- 3 crisp minimal Material vapor waves -->
