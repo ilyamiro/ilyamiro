@@ -1,21 +1,21 @@
 {
- "key": "541ca77",
- "stars": 8698,
- "contributions": 3963,
+ "key": "5ee522e9",
+ "stars": 8699,
+ "contributions": 4005,
  "repos": 27,
  "followers": 922,
  "languages": [
   [
    "QML",
-   8589052
+   8572045
   ],
   [
    "Rust",
-   5640943
+   5692918
   ],
   [
    "Python",
-   1474228
+   1563121
   ],
   [
    "TypeScript",
@@ -23,7 +23,7 @@
   ],
   [
    "JavaScript",
-   511531
+   504992
   ],
   [
    "GLSL",
@@ -131,7 +131,7 @@
     "today": false
    },
    {
-    "c": 9,
+    "c": 51,
     "day": 10,
     "today": true
    },
@@ -149,7 +149,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7974,
+   "stars": 7976,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -169,7 +169,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 79,
+   "stars": 78,
    "language": "Rust",
    "topics": []
   },
@@ -227,7 +227,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7974,
+   "stars": 7976,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -265,7 +265,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 79,
+   "stars": 78,
    "language": "Rust",
    "topics": []
   },
