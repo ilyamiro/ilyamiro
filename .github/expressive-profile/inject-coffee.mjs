@@ -102,11 +102,11 @@ function animTransform(type, times, values, dur = LOOP_DUR) {
 }
 
 // ============================================================================
-// 2. Clean Geometric Scene Layout (Left Half: x in [32, 336], ground y = 172)
+// 2. Clean Geometric Scene Layout (Left Half: x in [0, 338], ground y = 172)
 // ============================================================================
-const KETTLE_REST_X = 108;
+const KETTLE_REST_X = 113;
 const KETTLE_REST_Y = 132; // kettle bottom at local y = +40 -> rests cleanly at y = 172
-const KETTLE_POUR_X = 147;
+const KETTLE_POUR_X = 136;
 const KETTLE_POUR_Y = 81;
 
 // Spout tip in local kettle coordinates (pivot = 0,0)
@@ -117,8 +117,8 @@ const SPOUT_LOCAL_Y = -40.5;
 const GITHUB_MARK_D =
   'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12';
 
-// Minimalist rounded cup centered at x = 250, resting directly on ground y = 172
-const CUP_X = 250;
+// Minimalist rounded cup centered at x = 239 (tighter kettle-cup gap, symmetrically centered in [0, 338])
+const CUP_X = 239;
 const CUP_FILL_EMPTY_Y = 167.5; // flush with inner #cf-cup-clip floor (y = 167.5)
 const CUP_FILL_FULL_Y = 129.0;
 
@@ -520,10 +520,22 @@ function buildCoffeeScene(themeName) {
     }
   }
 
+  // Parameterized cup silhouette paths centered cleanly around CUP_X
+  const cupClipD =
+    `M${CUP_X - 23} 122 L${CUP_X + 23} 122 L${CUP_X + 23} 152 ` +
+    `Q${CUP_X + 23} 167.5 ${CUP_X + 7.5} 167.5 L${CUP_X - 7.5} 167.5 ` +
+    `Q${CUP_X - 23} 167.5 ${CUP_X - 23} 152 Z`;
+  const cupBodyD =
+    `M${CUP_X - 25} 120 L${CUP_X + 25} 120 Q${CUP_X + 28} 120 ${CUP_X + 28} 123 ` +
+    `L${CUP_X + 28} 152 Q${CUP_X + 28} 172 ${CUP_X + 8} 172 L${CUP_X - 8} 172 ` +
+    `Q${CUP_X - 28} 172 ${CUP_X - 28} 152 L${CUP_X - 28} 123 Q${CUP_X - 28} 120 ${CUP_X - 25} 120 Z`;
+  const cupHandleD =
+    `M${CUP_X + 27} 130 L${CUP_X + 33} 130 A11.5 11.5 0 0 1 ${CUP_X + 33} 153 L${CUP_X + 27} 153`;
+
   // Minimal <defs>: cup liquid clipPath, GitHub engraving clipPath, and vertical vapor alpha fade
   const defs = `<!--coffee-defs-start--><defs>
     <clipPath id="cf-cup-clip">
-      <path d="M227 122 L273 122 L273 152 Q273 167.5 257.5 167.5 L242.5 167.5 Q227 167.5 227 152 Z"/>
+      <path d="${cupClipD}"/>
     </clipPath>
     <clipPath id="cf-gh-clip">
       <path d="${GITHUB_MARK_D}" transform="translate(-17.04 -16.04) scale(1.42)"/>
@@ -554,13 +566,13 @@ function buildCoffeeScene(themeName) {
     </ellipse>
     <ellipse cx="${CUP_X}" cy="173.5" rx="25" ry="3.0" fill="${th.shadow}" opacity="0.65"/>
 
-    <!-- Minimalist flat cup (x = 250, seated directly on ground y = 172) -->
+    <!-- Minimalist flat cup (x = ${CUP_X}, seated directly on ground y = 172) -->
     <g id="cf-cup">
       <!-- Clean geometric rounded C-handle -->
-      <path d="M277 130 L283 130 A11.5 11.5 0 0 1 283 153 L277 153" fill="none" stroke="${th.cupStroke}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${cupHandleD}" fill="none" stroke="${th.cupStroke}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 
       <!-- Flat cup body interior (soft rounded top corners) -->
-      <path d="M225 120 L275 120 Q278 120 278 123 L278 152 Q278 172 258 172 L242 172 Q222 172 222 152 L222 123 Q222 120 225 120 Z" fill="${th.cupFill}"/>
+      <path d="${cupBodyD}" fill="${th.cupFill}"/>
 
       <!-- Coffee liquid clipped cleanly inside cup with uniform Material inset -->
       <g clip-path="url(#cf-cup-clip)" opacity="0">
@@ -588,7 +600,7 @@ function buildCoffeeScene(themeName) {
       </g>
 
       <!-- Crisp uniform Material cup outline (drawn on top of liquid & stream) -->
-      <path d="M225 120 L275 120 Q278 120 278 123 L278 152 Q278 172 258 172 L242 172 Q222 172 222 152 L222 123 Q222 120 225 120 Z" fill="none" stroke="${th.cupStroke}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="${cupBodyD}" fill="none" stroke="${th.cupStroke}" stroke-width="3.2" stroke-linejoin="round"/>
     </g>
 
     <!-- 3 crisp minimal Material vapor waves -->
