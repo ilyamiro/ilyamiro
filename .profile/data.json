@@ -1,25 +1,25 @@
 {
- "key": "649a8726",
- "stars": 8719,
- "contributions": 4062,
+ "key": "b2f3cdec",
+ "stars": 8727,
+ "contributions": 4105,
  "repos": 27,
- "followers": 924,
+ "followers": 926,
  "languages": [
   [
    "QML",
-   8576273
+   8578511
   ],
   [
    "Rust",
-   5742534
+   5826818
   ],
   [
    "Python",
-   1563121
+   1571490
   ],
   [
    "TypeScript",
-   512251
+   512715
   ],
   [
    "JavaScript",
@@ -35,43 +35,6 @@
   ]
  ],
  "days": [
-  [
-   {
-    "c": 0,
-    "day": 22,
-    "today": false
-   },
-   {
-    "c": 11,
-    "day": 23,
-    "today": false
-   },
-   {
-    "c": 17,
-    "day": 24,
-    "today": false
-   },
-   {
-    "c": 33,
-    "day": 25,
-    "today": false
-   },
-   {
-    "c": 21,
-    "day": 26,
-    "today": false
-   },
-   {
-    "c": 51,
-    "day": 27,
-    "today": false
-   },
-   {
-    "c": 33,
-    "day": 28,
-    "today": false
-   }
-  ],
   [
    {
     "c": 87,
@@ -141,14 +104,27 @@
     "today": false
    },
    {
-    "c": 26,
+    "c": 27,
     "day": 12,
-    "today": true
+    "today": false
    }
+  ],
+  [
+   {
+    "c": 42,
+    "day": 13,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "streak": {
-  "current": 20,
+  "current": 21,
   "longest": 56
  },
  "pins": [
@@ -157,7 +133,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7994,
+   "stars": 8003,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -179,7 +155,15 @@
    "fork": false,
    "stars": 79,
    "language": "Rust",
-   "topics": []
+   "topics": [
+    "egui",
+    "filemanager",
+    "files",
+    "filesystem",
+    "rust",
+    "ski",
+    "wayland"
+   ]
   },
   {
    "name": "ilyamiro",
@@ -235,7 +219,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 7994,
+   "stars": 8003,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -255,7 +239,7 @@
    "url": "https://github.com/ilyamiro/imperative-dots",
    "text": "A collection of my dots for those who are not using NixOS with an install script.",
    "fork": false,
-   "stars": 231,
+   "stars": 230,
    "language": "QML",
    "topics": []
   },
@@ -275,7 +259,15 @@
    "fork": false,
    "stars": 79,
    "language": "Rust",
-   "topics": []
+   "topics": [
+    "egui",
+    "filemanager",
+    "files",
+    "filesystem",
+    "rust",
+    "ski",
+    "wayland"
+   ]
   },
   {
    "name": "hypr-comp",
