@@ -1,13 +1,13 @@
 {
- "key": "b2ac237a",
- "stars": 8776,
- "contributions": 4156,
+ "key": "3e35d51",
+ "stars": 8789,
+ "contributions": 4227,
  "repos": 27,
- "followers": 929,
+ "followers": 930,
  "languages": [
   [
    "QML",
-   8688856
+   8710472
   ],
   [
    "Rust",
@@ -15,23 +15,23 @@
   ],
   [
    "Python",
-   1790126
+   2102079
+  ],
+  [
+   "JavaScript",
+   650681
   ],
   [
    "TypeScript",
    512715
   ],
   [
-   "JavaScript",
-   504992
-  ],
-  [
    "GLSL",
-   265555
+   304143
   ],
   [
    "C++",
-   187121
+   209315
   ]
  ],
  "days": [
@@ -121,18 +121,22 @@
     "today": false
    },
    {
-    "c": 6,
+    "c": 70,
     "day": 15,
+    "today": false
+   },
+   {
+    "c": 7,
+    "day": 16,
     "today": true
    },
-   null,
    null,
    null,
    null
   ]
  ],
  "streak": {
-  "current": 23,
+  "current": 24,
   "longest": 56
  },
  "pins": [
@@ -141,7 +145,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8052,
+   "stars": 8063,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -161,7 +165,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 79,
+   "stars": 80,
    "language": "Rust",
    "topics": [
     "egui",
@@ -227,7 +231,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8052,
+   "stars": 8063,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -265,7 +269,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 79,
+   "stars": 80,
    "language": "Rust",
    "topics": [
     "egui",
@@ -282,7 +286,7 @@
    "url": "https://github.com/ilyamiro/hypr-comp",
    "text": "A repository containing files for hyprland's #5 ricing competition",
    "fork": false,
-   "stars": 60,
+   "stars": 61,
    "language": "QML",
    "topics": []
   },
