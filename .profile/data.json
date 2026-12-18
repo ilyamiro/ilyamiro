@@ -1,21 +1,21 @@
 {
- "key": "c77e0b6b",
- "stars": 8796,
- "contributions": 4313,
- "repos": 28,
- "followers": 934,
+ "key": "6b679d9e",
+ "stars": 8800,
+ "contributions": 4352,
+ "repos": 29,
+ "followers": 935,
  "languages": [
   [
    "QML",
-   8713555
+   8677013
   ],
   [
    "Rust",
-   5835591
+   5862066
   ],
   [
    "Python",
-   2134058
+   2137190
   ],
   [
    "JavaScript",
@@ -131,16 +131,20 @@
     "today": false
    },
    {
-    "c": 28,
+    "c": 55,
     "day": 17,
+    "today": false
+   },
+   {
+    "c": 12,
+    "day": 18,
     "today": true
    },
-   null,
    null
   ]
  ],
  "streak": {
-  "current": 25,
+  "current": 26,
   "longest": 56
  },
  "pins": [
@@ -149,7 +153,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8069,
+   "stars": 8073,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -235,7 +239,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8069,
+   "stars": 8073,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -492,6 +496,15 @@
    "fork": false,
    "stars": 1,
    "language": "Rust",
+   "topics": []
+  },
+  {
+   "name": "ilyamiro.github.io",
+   "url": "https://github.com/ilyamiro/ilyamiro.github.io",
+   "text": "",
+   "fork": false,
+   "stars": 0,
+   "language": null,
    "topics": []
   },
   {
