@@ -1,13 +1,13 @@
 {
- "key": "f24e723f",
- "stars": 8810,
- "contributions": 4405,
+ "key": "69c2018b",
+ "stars": 8819,
+ "contributions": 4464,
  "repos": 29,
  "followers": 935,
  "languages": [
   [
    "QML",
-   8677013
+   8670359
   ],
   [
    "Rust",
@@ -19,7 +19,7 @@
   ],
   [
    "JavaScript",
-   708028
+   715684
   ],
   [
    "TypeScript",
@@ -35,43 +35,6 @@
   ]
  ],
  "days": [
-  [
-   {
-    "c": 87,
-    "day": 29,
-    "today": false
-   },
-   {
-    "c": 134,
-    "day": 30,
-    "today": false
-   },
-   {
-    "c": 112,
-    "day": 1,
-    "today": false
-   },
-   {
-    "c": 125,
-    "day": 2,
-    "today": false
-   },
-   {
-    "c": 104,
-    "day": 3,
-    "today": false
-   },
-   {
-    "c": 40,
-    "day": 4,
-    "today": false
-   },
-   {
-    "c": 60,
-    "day": 5,
-    "today": false
-   }
-  ],
   [
    {
     "c": 60,
@@ -141,14 +104,27 @@
     "today": false
    },
    {
-    "c": 18,
+    "c": 37,
     "day": 19,
-    "today": true
+    "today": false
    }
+  ],
+  [
+   {
+    "c": 40,
+    "day": 20,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "streak": {
-  "current": 27,
+  "current": 28,
   "longest": 56
  },
  "pins": [
@@ -157,7 +133,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8082,
+   "stars": 8090,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -243,7 +219,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8082,
+   "stars": 8090,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -395,6 +371,15 @@
    "topics": []
   },
   {
+   "name": "serpantinum-presets",
+   "url": "https://github.com/ilyamiro/serpantinum-presets",
+   "text": "A collection of community presets for Serpantinum shell.",
+   "fork": false,
+   "stars": 3,
+   "language": null,
+   "topics": []
+  },
+  {
    "name": "media",
    "url": "https://github.com/ilyamiro/media",
    "text": "A collection of media files that are stored on github for my dotfiles",
@@ -410,15 +395,6 @@
    "fork": true,
    "stars": 2,
    "language": "GAP",
-   "topics": []
-  },
-  {
-   "name": "serpantinum-presets",
-   "url": "https://github.com/ilyamiro/serpantinum-presets",
-   "text": "A collection of community presets for Serpantinum shell.",
-   "fork": false,
-   "stars": 2,
-   "language": null,
    "topics": []
   },
   {
