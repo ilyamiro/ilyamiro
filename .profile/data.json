@@ -1,37 +1,37 @@
 {
- "key": "69c2018b",
- "stars": 8819,
- "contributions": 4464,
- "repos": 29,
- "followers": 935,
+ "key": "d21111d9",
+ "stars": 8837,
+ "contributions": 4510,
+ "repos": 30,
+ "followers": 936,
  "languages": [
   [
    "QML",
-   8670359
+   8671257
   ],
   [
    "Rust",
-   5862066
+   5907290
   ],
   [
    "Python",
-   2137190
+   2516675
   ],
   [
    "JavaScript",
-   715684
+   717821
   ],
   [
    "TypeScript",
-   513144
+   515449
   ],
   [
    "GLSL",
    304143
   ],
   [
-   "C++",
-   210370
+   "Lean",
+   301292
   ]
  ],
  "days": [
@@ -104,18 +104,22 @@
     "today": false
    },
    {
-    "c": 37,
+    "c": 38,
     "day": 19,
     "today": false
    }
   ],
   [
    {
-    "c": 40,
+    "c": 71,
     "day": 20,
+    "today": false
+   },
+   {
+    "c": 15,
+    "day": 21,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -124,7 +128,7 @@
   ]
  ],
  "streak": {
-  "current": 28,
+  "current": 29,
   "longest": 56
  },
  "pins": [
@@ -133,7 +137,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8090,
+   "stars": 8105,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -153,7 +157,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 82,
+   "stars": 84,
    "language": "Rust",
    "topics": [
     "egui",
@@ -219,7 +223,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8090,
+   "stars": 8105,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -257,7 +261,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 82,
+   "stars": 84,
    "language": "Rust",
    "topics": [
     "egui",
@@ -432,6 +436,21 @@
    "stars": 2,
    "language": "Python",
    "topics": []
+  },
+  {
+   "name": "5d-chess-research",
+   "url": "https://github.com/ilyamiro/5d-chess-research",
+   "text": "Analytical mobility formulas, corpus measurements, and self-play experiments estimating piece values in 5D Chess with Multiverse Time Travel",
+   "fork": false,
+   "stars": 1,
+   "language": "Python",
+   "topics": [
+    "5d-chess",
+    "chess-variants",
+    "game-ai",
+    "reproducibility",
+    "research"
+   ]
   },
   {
    "name": "quickshell",
