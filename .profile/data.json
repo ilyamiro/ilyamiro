@@ -1,9 +1,9 @@
 {
- "key": "ff7e8e3b",
- "stars": 8863,
- "contributions": 4618,
+ "key": "5a9df2ec",
+ "stars": 8871,
+ "contributions": 4651,
  "repos": 30,
- "followers": 941,
+ "followers": 943,
  "languages": [
   [
    "QML",
@@ -15,7 +15,7 @@
   ],
   [
    "Python",
-   2631759
+   2646521
   ],
   [
    "JavaScript",
@@ -126,21 +126,25 @@
     "today": false
    },
    {
-    "c": 69,
+    "c": 80,
     "day": 23,
     "today": false
    },
    {
-    "c": 10,
+    "c": 30,
     "day": 24,
+    "today": false
+   },
+   {
+    "c": 2,
+    "day": 25,
     "today": true
    },
-   null,
    null
   ]
  ],
  "streak": {
-  "current": 32,
+  "current": 33,
   "longest": 56
  },
  "pins": [
@@ -149,7 +153,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8127,
+   "stars": 8134,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -169,7 +173,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 86,
+   "stars": 87,
    "language": "Rust",
    "topics": [
     "egui",
@@ -235,7 +239,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8127,
+   "stars": 8134,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -255,7 +259,7 @@
    "url": "https://github.com/ilyamiro/imperative-dots",
    "text": "A collection of my dots for those who are not using NixOS with an install script.",
    "fork": false,
-   "stars": 229,
+   "stars": 228,
    "language": "QML",
    "topics": []
   },
@@ -273,7 +277,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 86,
+   "stars": 87,
    "language": "Rust",
    "topics": [
     "egui",
@@ -405,6 +409,15 @@
    "topics": []
   },
   {
+   "name": "ilyamiro.github.io",
+   "url": "https://github.com/ilyamiro/ilyamiro.github.io",
+   "text": "",
+   "fork": false,
+   "stars": 2,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
    "name": "5d-chess-engine",
    "url": "https://github.com/ilyamiro/5d-chess-engine",
    "text": "A Rust engine for 5D Chess With Multiverse Time Travel",
@@ -463,15 +476,6 @@
     "reproducibility",
     "research"
    ]
-  },
-  {
-   "name": "ilyamiro.github.io",
-   "url": "https://github.com/ilyamiro/ilyamiro.github.io",
-   "text": "",
-   "fork": false,
-   "stars": 1,
-   "language": "JavaScript",
-   "topics": []
   },
   {
    "name": "quickshell",
