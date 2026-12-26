@@ -1,17 +1,17 @@
 {
- "key": "5a9df2ec",
- "stars": 8871,
- "contributions": 4651,
- "repos": 30,
- "followers": 943,
+ "key": "b249f09",
+ "stars": 8870,
+ "contributions": 4677,
+ "repos": 31,
+ "followers": 944,
  "languages": [
   [
    "QML",
-   8705258
+   8707664
   ],
   [
    "Rust",
-   5907290
+   6058936
   ],
   [
    "Python",
@@ -131,21 +131,25 @@
     "today": false
    },
    {
-    "c": 30,
+    "c": 34,
     "day": 24,
     "today": false
    },
    {
-    "c": 2,
+    "c": 12,
     "day": 25,
-    "today": true
+    "today": false
    },
-   null
+   {
+    "c": 11,
+    "day": 26,
+    "today": true
+   }
   ]
  ],
  "streak": {
-  "current": 33,
-  "longest": 56
+  "current": 91,
+  "longest": 91
  },
  "pins": [
   {
@@ -153,7 +157,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8134,
+   "stars": 8133,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -239,7 +243,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8134,
+   "stars": 8133,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -520,6 +524,15 @@
    "fork": false,
    "stars": 1,
    "language": "Rust",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-plugins",
+   "url": "https://github.com/ilyamiro/serpantinum-plugins",
+   "text": "A marketplace of Serpantinum shell plugins.",
+   "fork": false,
+   "stars": 0,
+   "language": null,
    "topics": []
   },
   {
