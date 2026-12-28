@@ -1,21 +1,21 @@
 {
- "key": "55959a37",
- "stars": 8883,
- "contributions": 4790,
- "repos": 34,
+ "key": "34f85d9e",
+ "stars": 8896,
+ "contributions": 4886,
+ "repos": 36,
  "followers": 947,
  "languages": [
   [
    "QML",
-   9048453
+   9180689
   ],
   [
    "Rust",
-   6061888
+   6089826
   ],
   [
    "Python",
-   2712683
+   2737278
   ],
   [
    "JavaScript",
@@ -23,7 +23,7 @@
   ],
   [
    "TypeScript",
-   555273
+   573044
   ],
   [
    "GLSL",
@@ -111,11 +111,15 @@
   ],
   [
    {
-    "c": 29,
+    "c": 73,
     "day": 27,
+    "today": false
+   },
+   {
+    "c": 57,
+    "day": 28,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -124,8 +128,8 @@
   ]
  ],
  "streak": {
-  "current": 92,
-  "longest": 92
+  "current": 93,
+  "longest": 93
  },
  "pins": [
   {
@@ -133,7 +137,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8140,
+   "stars": 8152,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -219,7 +223,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8140,
+   "stars": 8152,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -371,6 +375,18 @@
    "topics": []
   },
   {
+   "name": "serpantinum-phone-connect",
+   "url": "https://github.com/ilyamiro/serpantinum-phone-connect",
+   "text": "KDE Connect plugin for Serpantinum: phone battery, notifications, files and text in the bar",
+   "fork": false,
+   "stars": 3,
+   "language": "QML",
+   "topics": [
+    "serpantinum",
+    "serpantinum-plugin"
+   ]
+  },
+  {
    "name": "serpantinum-presets",
    "url": "https://github.com/ilyamiro/serpantinum-presets",
    "text": "A collection of community presets for Serpantinum shell.",
@@ -387,18 +403,6 @@
    "stars": 3,
    "language": null,
    "topics": []
-  },
-  {
-   "name": "serpantinum-phone-connect",
-   "url": "https://github.com/ilyamiro/serpantinum-phone-connect",
-   "text": "KDE Connect plugin for Serpantinum: phone battery, notifications, files and text in the bar",
-   "fork": false,
-   "stars": 2,
-   "language": "QML",
-   "topics": [
-    "serpantinum",
-    "serpantinum-plugin"
-   ]
   },
   {
    "name": "serpantinum-plugins",
@@ -522,6 +526,30 @@
    "stars": 1,
    "language": "Rust",
    "topics": []
+  },
+  {
+   "name": "serpantinum-radio",
+   "url": "https://github.com/ilyamiro/serpantinum-radio",
+   "text": "World radio plugin for Serpantinum: live stations by country and genre in the bar",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
+   "topics": [
+    "serpantinum",
+    "serpantinum-plugin"
+   ]
+  },
+  {
+   "name": "serpantinum-ai-usage",
+   "url": "https://github.com/ilyamiro/serpantinum-ai-usage",
+   "text": "AI usage plugin for Serpantinum: limits and tokens of Claude Code, Codex, Antigravity and OpenCode in the bar",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
+   "topics": [
+    "serpantinum",
+    "serpantinum-plugin"
+   ]
   },
   {
    "name": "serpantinum-bongo-cat",
