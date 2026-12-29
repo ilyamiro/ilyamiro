@@ -1,29 +1,29 @@
 {
- "key": "34f85d9e",
- "stars": 8896,
- "contributions": 4886,
- "repos": 36,
- "followers": 947,
+ "key": "973e611b",
+ "stars": 8903,
+ "contributions": 4956,
+ "repos": 38,
+ "followers": 949,
  "languages": [
   [
    "QML",
-   9180689
+   9329499
   ],
   [
    "Rust",
-   6089826
+   6114208
   ],
   [
    "Python",
-   2737278
+   2863882
   ],
   [
    "JavaScript",
-   726924
+   729590
   ],
   [
    "TypeScript",
-   573044
+   573778
   ],
   [
    "GLSL",
@@ -116,11 +116,15 @@
     "today": false
    },
    {
-    "c": 57,
+    "c": 78,
     "day": 28,
+    "today": false
+   },
+   {
+    "c": 49,
+    "day": 29,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -128,8 +132,8 @@
   ]
  ],
  "streak": {
-  "current": 93,
-  "longest": 93
+  "current": 94,
+  "longest": 94
  },
  "pins": [
   {
@@ -137,7 +141,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8152,
+   "stars": 8156,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -223,7 +227,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8152,
+   "stars": 8156,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -243,7 +247,7 @@
    "url": "https://github.com/ilyamiro/imperative-dots",
    "text": "A collection of my dots for those who are not using NixOS with an install script.",
    "fork": false,
-   "stars": 228,
+   "stars": 227,
    "language": "QML",
    "topics": []
   },
@@ -339,6 +343,18 @@
    "topics": []
   },
   {
+   "name": "serpantinum-phone-connect",
+   "url": "https://github.com/ilyamiro/serpantinum-phone-connect",
+   "text": "KDE Connect plugin for Serpantinum: phone battery, notifications, files and text in the bar",
+   "fork": false,
+   "stars": 5,
+   "language": "QML",
+   "topics": [
+    "serpantinum",
+    "serpantinum-plugin"
+   ]
+  },
+  {
    "name": "serpantinum-gamma",
    "url": "https://github.com/ilyamiro/serpantinum-gamma",
    "text": "A gamma display control application for serpantinum",
@@ -375,24 +391,21 @@
    "topics": []
   },
   {
-   "name": "serpantinum-phone-connect",
-   "url": "https://github.com/ilyamiro/serpantinum-phone-connect",
-   "text": "KDE Connect plugin for Serpantinum: phone battery, notifications, files and text in the bar",
-   "fork": false,
-   "stars": 3,
-   "language": "QML",
-   "topics": [
-    "serpantinum",
-    "serpantinum-plugin"
-   ]
-  },
-  {
    "name": "serpantinum-presets",
    "url": "https://github.com/ilyamiro/serpantinum-presets",
    "text": "A collection of community presets for Serpantinum shell.",
    "fork": false,
    "stars": 3,
    "language": null,
+   "topics": []
+  },
+  {
+   "name": "ft9366-fingerprint",
+   "url": "https://github.com/ilyamiro/ft9366-fingerprint",
+   "text": "Open-source libfprint driver for the FocalTech FT9366 fingerprint reader (USB 2808:a658), packaged for NixOS",
+   "fork": false,
+   "stars": 3,
+   "language": "C",
    "topics": []
   },
   {
@@ -441,15 +454,6 @@
    "topics": []
   },
   {
-   "name": "ft9366-fingerprint",
-   "url": "https://github.com/ilyamiro/ft9366-fingerprint",
-   "text": "Open-source libfprint driver for the FocalTech FT9366 fingerprint reader (USB 2808:a658), packaged for NixOS",
-   "fork": false,
-   "stars": 2,
-   "language": "C",
-   "topics": []
-  },
-  {
    "name": "done-cli",
    "url": "https://github.com/ilyamiro/done-cli",
    "text": "A simple utility to log everyday actions",
@@ -466,6 +470,18 @@
    "stars": 2,
    "language": "Python",
    "topics": []
+  },
+  {
+   "name": "serpantinum-ai-usage",
+   "url": "https://github.com/ilyamiro/serpantinum-ai-usage",
+   "text": "AI usage plugin for Serpantinum: limits and tokens of Claude Code, Codex, Antigravity and OpenCode in the bar",
+   "fork": false,
+   "stars": 1,
+   "language": "QML",
+   "topics": [
+    "serpantinum",
+    "serpantinum-plugin"
+   ]
   },
   {
    "name": "5d-chess-research",
@@ -528,9 +544,9 @@
    "topics": []
   },
   {
-   "name": "serpantinum-radio",
-   "url": "https://github.com/ilyamiro/serpantinum-radio",
-   "text": "World radio plugin for Serpantinum: live stations by country and genre in the bar",
+   "name": "serpantinum-default-apps",
+   "url": "https://github.com/ilyamiro/serpantinum-default-apps",
+   "text": "Default apps plugin for Serpantinum: choose what opens your links and files",
    "fork": false,
    "stars": 0,
    "language": "QML",
@@ -540,9 +556,21 @@
    ]
   },
   {
-   "name": "serpantinum-ai-usage",
-   "url": "https://github.com/ilyamiro/serpantinum-ai-usage",
-   "text": "AI usage plugin for Serpantinum: limits and tokens of Claude Code, Codex, Antigravity and OpenCode in the bar",
+   "name": "serpantinum-cursors",
+   "url": "https://github.com/ilyamiro/serpantinum-cursors",
+   "text": "Cursors plugin for Serpantinum: designs, recommended cursors, a store and importing your own",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
+   "topics": [
+    "serpantinum",
+    "serpantinum-plugin"
+   ]
+  },
+  {
+   "name": "serpantinum-radio",
+   "url": "https://github.com/ilyamiro/serpantinum-radio",
+   "text": "World radio plugin for Serpantinum: live stations by country and genre in the bar",
    "fork": false,
    "stars": 0,
    "language": "QML",
