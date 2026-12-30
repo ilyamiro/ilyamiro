@@ -1,25 +1,25 @@
 {
- "key": "973e611b",
- "stars": 8903,
- "contributions": 4956,
- "repos": 38,
+ "key": "f7933f08",
+ "stars": 8908,
+ "contributions": 5028,
+ "repos": 41,
  "followers": 949,
  "languages": [
   [
    "QML",
-   9329499
+   9694682
   ],
   [
    "Rust",
-   6114208
+   6170867
   ],
   [
    "Python",
-   2863882
+   2968007
   ],
   [
    "JavaScript",
-   729590
+   768806
   ],
   [
    "TypeScript",
@@ -111,7 +111,7 @@
   ],
   [
    {
-    "c": 73,
+    "c": 75,
     "day": 27,
     "today": false
    },
@@ -121,19 +121,23 @@
     "today": false
    },
    {
-    "c": 49,
+    "c": 88,
     "day": 29,
+    "today": false
+   },
+   {
+    "c": 31,
+    "day": 30,
     "today": true
    },
-   null,
    null,
    null,
    null
   ]
  ],
  "streak": {
-  "current": 94,
-  "longest": 94
+  "current": 95,
+  "longest": 95
  },
  "pins": [
   {
@@ -141,7 +145,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8156,
+   "stars": 8159,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -190,7 +194,7 @@
    "url": "https://github.com/ilyamiro/stewart",
    "text": "Personal voice assistant",
    "fork": false,
-   "stars": 24,
+   "stars": 25,
    "language": "Python",
    "topics": [
     "gpt",
@@ -227,7 +231,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8156,
+   "stars": 8159,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -303,7 +307,7 @@
    "url": "https://github.com/ilyamiro/stewart",
    "text": "Personal voice assistant",
    "fork": false,
-   "stars": 24,
+   "stars": 25,
    "language": "Python",
    "topics": [
     "gpt",
@@ -472,6 +476,18 @@
    "topics": []
   },
   {
+   "name": "serpantinum-google-calendar",
+   "url": "https://github.com/ilyamiro/serpantinum-google-calendar",
+   "text": "Google Calendar plugin for Serpantinum: your calendar in a large window, the bar and the calendar popup",
+   "fork": false,
+   "stars": 1,
+   "language": "QML",
+   "topics": [
+    "serpantinum",
+    "serpantinum-plugin"
+   ]
+  },
+  {
    "name": "serpantinum-ai-usage",
    "url": "https://github.com/ilyamiro/serpantinum-ai-usage",
    "text": "AI usage plugin for Serpantinum: limits and tokens of Claude Code, Codex, Antigravity and OpenCode in the bar",
@@ -541,6 +557,24 @@
    "fork": false,
    "stars": 1,
    "language": "Rust",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-connections",
+   "url": "https://github.com/ilyamiro/serpantinum-connections",
+   "text": "A clear network popup with every option of NetworkManager: Wi-Fi, certificates, VPN, hotspot and more",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-wifi-adapters",
+   "url": "https://github.com/ilyamiro/serpantinum-wifi-adapters",
+   "text": "Use a USB Wi-Fi adapter next to the built-in one. Adds a switch to the Wi-Fi tab of the network popup.",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
    "topics": []
   },
   {
