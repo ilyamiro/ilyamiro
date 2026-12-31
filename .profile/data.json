@@ -1,13 +1,13 @@
 {
- "key": "28017c7d",
- "stars": 8913,
- "contributions": 5121,
- "repos": 43,
- "followers": 954,
+ "key": "a447d73d",
+ "stars": 8914,
+ "contributions": 5137,
+ "repos": 44,
+ "followers": 955,
  "languages": [
   [
    "QML",
-   9890973
+   10058743
   ],
   [
    "Rust",
@@ -131,7 +131,7 @@
     "today": false
    },
    {
-    "c": 7,
+    "c": 23,
     "day": 31,
     "today": true
    },
@@ -149,7 +149,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8163,
+   "stars": 8164,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -235,7 +235,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8163,
+   "stars": 8164,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -570,6 +570,15 @@
    "fork": false,
    "stars": 1,
    "language": "Rust",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-pusheen",
+   "url": "https://github.com/ilyamiro/serpantinum-pusheen",
+   "text": "A cozy Pusheen cat for your bar and desktop with real animated poses, live reactions, snacks and play",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
    "topics": []
   },
   {
