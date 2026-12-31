@@ -1,13 +1,13 @@
 {
- "key": "f7933f08",
- "stars": 8908,
- "contributions": 5028,
- "repos": 41,
- "followers": 949,
+ "key": "28017c7d",
+ "stars": 8913,
+ "contributions": 5121,
+ "repos": 43,
+ "followers": 954,
  "languages": [
   [
    "QML",
-   9694682
+   9890973
   ],
   [
    "Rust",
@@ -15,19 +15,19 @@
   ],
   [
    "Python",
-   2968007
+   3126227
   ],
   [
    "JavaScript",
-   768806
+   771212
   ],
   [
    "TypeScript",
-   573778
+   578906
   ],
   [
    "GLSL",
-   304143
+   306688
   ],
   [
    "Lean",
@@ -126,18 +126,22 @@
     "today": false
    },
    {
-    "c": 31,
+    "c": 117,
     "day": 30,
+    "today": false
+   },
+   {
+    "c": 7,
+    "day": 31,
     "today": true
    },
-   null,
    null,
    null
   ]
  ],
  "streak": {
-  "current": 95,
-  "longest": 95
+  "current": 96,
+  "longest": 96
  },
  "pins": [
   {
@@ -145,7 +149,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8159,
+   "stars": 8163,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -231,7 +235,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8159,
+   "stars": 8163,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -476,6 +480,15 @@
    "topics": []
   },
   {
+   "name": "serpantinum-connections",
+   "url": "https://github.com/ilyamiro/serpantinum-connections",
+   "text": "A clear network popup with every option of NetworkManager: Wi-Fi, certificates, VPN, hotspot and more",
+   "fork": false,
+   "stars": 1,
+   "language": "QML",
+   "topics": []
+  },
+  {
    "name": "serpantinum-google-calendar",
    "url": "https://github.com/ilyamiro/serpantinum-google-calendar",
    "text": "Google Calendar plugin for Serpantinum: your calendar in a large window, the bar and the calendar popup",
@@ -560,9 +573,18 @@
    "topics": []
   },
   {
-   "name": "serpantinum-connections",
-   "url": "https://github.com/ilyamiro/serpantinum-connections",
-   "text": "A clear network popup with every option of NetworkManager: Wi-Fi, certificates, VPN, hotspot and more",
+   "name": "serpantinum-icons",
+   "url": "https://github.com/ilyamiro/serpantinum-icons",
+   "text": "Change the icon theme: 14 designs, 50 recommended themes, an online store and your own files. Folders can take any color",
+   "fork": false,
+   "stars": 0,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-world-news",
+   "url": "https://github.com/ilyamiro/serpantinum-world-news",
+   "text": "News from 250 sources in 35 languages, with a front page, a news map, a reader and a widget in five looks",
    "fork": false,
    "stars": 0,
    "language": "QML",
