@@ -1,29 +1,29 @@
 {
- "key": "a447d73d",
- "stars": 8914,
- "contributions": 5137,
- "repos": 44,
- "followers": 955,
+ "key": "39f71de3",
+ "stars": 8925,
+ "contributions": 5193,
+ "repos": 46,
+ "followers": 957,
  "languages": [
   [
    "QML",
-   10058743
+   10281611
   ],
   [
    "Rust",
-   6170867
+   6176802
   ],
   [
    "Python",
-   3126227
+   3128627
   ],
   [
    "JavaScript",
-   771212
+   776546
   ],
   [
    "TypeScript",
-   578906
+   585601
   ],
   [
    "GLSL",
@@ -131,17 +131,21 @@
     "today": false
    },
    {
-    "c": 23,
+    "c": 51,
     "day": 31,
+    "today": false
+   },
+   {
+    "c": 28,
+    "day": 1,
     "today": true
    },
-   null,
    null
   ]
  ],
  "streak": {
-  "current": 96,
-  "longest": 96
+  "current": 97,
+  "longest": 97
  },
  "pins": [
   {
@@ -149,7 +153,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8164,
+   "stars": 8171,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -169,7 +173,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 88,
+   "stars": 89,
    "language": "Rust",
    "topics": [
     "egui",
@@ -186,7 +190,7 @@
    "url": "https://github.com/ilyamiro/ilyamiro",
    "text": "Config files for my GitHub profile.",
    "fork": false,
-   "stars": 53,
+   "stars": 54,
    "language": "Nix",
    "topics": [
     "config",
@@ -235,7 +239,7 @@
    "url": "https://github.com/ilyamiro/serpantinum",
    "text": "A shell for wayland compositors",
    "fork": false,
-   "stars": 8164,
+   "stars": 8171,
    "language": "QML",
    "topics": [
     "desktop-environment",
@@ -273,7 +277,7 @@
    "url": "https://github.com/ilyamiro/Ski",
    "text": "A fast and convinient file manager",
    "fork": false,
-   "stars": 88,
+   "stars": 89,
    "language": "Rust",
    "topics": [
     "egui",
@@ -299,7 +303,7 @@
    "url": "https://github.com/ilyamiro/ilyamiro",
    "text": "Config files for my GitHub profile.",
    "fork": false,
-   "stars": 53,
+   "stars": 54,
    "language": "Nix",
    "topics": [
     "config",
@@ -390,6 +394,15 @@
    "topics": []
   },
   {
+   "name": "ft9366-fingerprint",
+   "url": "https://github.com/ilyamiro/ft9366-fingerprint",
+   "text": "Open-source libfprint driver for the FocalTech FT9366 fingerprint reader (USB 2808:a658), packaged for NixOS",
+   "fork": false,
+   "stars": 4,
+   "language": "C",
+   "topics": []
+  },
+  {
    "name": "stewart-installer",
    "url": "https://github.com/ilyamiro/stewart-installer",
    "text": "Installer for stewart voice assistant",
@@ -405,15 +418,6 @@
    "fork": false,
    "stars": 3,
    "language": null,
-   "topics": []
-  },
-  {
-   "name": "ft9366-fingerprint",
-   "url": "https://github.com/ilyamiro/ft9366-fingerprint",
-   "text": "Open-source libfprint driver for the FocalTech FT9366 fingerprint reader (USB 2808:a658), packaged for NixOS",
-   "fork": false,
-   "stars": 3,
-   "language": "C",
    "topics": []
   },
   {
@@ -476,6 +480,15 @@
    "text": "A fun tool to estimate someone's ability to fight",
    "fork": false,
    "stars": 2,
+   "language": "Python",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-icons",
+   "url": "https://github.com/ilyamiro/serpantinum-icons",
+   "text": "Change the icon theme: 14 designs, 50 recommended themes, an online store and your own files. Folders can take any color",
+   "fork": false,
+   "stars": 1,
    "language": "Python",
    "topics": []
   },
@@ -573,21 +586,30 @@
    "topics": []
   },
   {
-   "name": "serpantinum-pusheen",
-   "url": "https://github.com/ilyamiro/serpantinum-pusheen",
-   "text": "A cozy Pusheen cat for your bar and desktop with real animated poses, live reactions, snacks and play",
+   "name": "serpantinum-better-clocks",
+   "url": "https://github.com/ilyamiro/serpantinum-better-clocks",
+   "text": "Eight new clock widgets for the desktop, each with its own set of looks",
    "fork": false,
    "stars": 0,
    "language": "QML",
    "topics": []
   },
   {
-   "name": "serpantinum-icons",
-   "url": "https://github.com/ilyamiro/serpantinum-icons",
-   "text": "Change the icon theme: 14 designs, 50 recommended themes, an online store and your own files. Folders can take any color",
+   "name": "serpantinum-countdown",
+   "url": "https://github.com/ilyamiro/serpantinum-countdown",
+   "text": "Counts down to a date and time you pick, in the bar and on the desktop",
    "fork": false,
    "stars": 0,
-   "language": "Python",
+   "language": "QML",
+   "topics": []
+  },
+  {
+   "name": "serpantinum-pusheen",
+   "url": "https://github.com/ilyamiro/serpantinum-pusheen",
+   "text": "A cozy Pusheen cat for your bar and desktop with real animated poses, live reactions, snacks and play",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
    "topics": []
   },
   {
